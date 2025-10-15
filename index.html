@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!doctype html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Student System - Login&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body { font-family: Arial, sans-serif; max-width: 760px; margin: 2rem auto; padding: 1rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>label { display:block; margin-top: .5rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>input { width:100%; padding:.5rem; margin-top:.25rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>button { padding:.6rem 1rem; margin-top: .8rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>#dashboard { display:none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Student System&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="loginCard" class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Login&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="loginMsg" style="color: red;"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;Email</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input id="email" type="email" placeholder="you@example.com" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;Password</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input id="password" type="password" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button id="btnLogin"&gt;Login&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;p style="margin-top:.6rem; color:#666;"&gt;Test account: &lt;strong&gt;test@example.com&lt;/strong&gt; / &lt;strong&gt;password123&lt;/strong&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="dashboard" class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Welcome, &lt;span id="userName"&gt;&lt;/span&gt;&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; &lt;span id="userEmail"&gt;&lt;/span&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;Your Student Data&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="userData"&gt;Loading...&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button id="btnLogout"&gt;Logout&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const WEB_APP_URL = https://script.google.com/macros/s/AKfycbzN1zMEo7UzqV03Xl6nmccPiXYLBqYAHXW2wiPUbWwbBpUIc9hED7LIFaiZYrqVrYXH/exec</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const $ = id =&gt; document.getElementById(id);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function showMessage(msg, isError = true) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const el = $('loginMsg');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.style.color = isError ? 'red' : 'green';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.textContent = msg;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; { el.textContent = ''; }, 4000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Login</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>$('btnLogin').addEventListener('click', async () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const email = $('email').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const password = $('password').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!email || !password) return showMessage('Please enter email and password');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const res = await fetch(WEB_APP_URL + '?path=login', {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>method: 'POST',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>headers: { 'Content-Type': 'application/json' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>body: JSON.stringify({ email, password })</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const j = await res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!j.success) return showMessage(j.error || 'Login failed');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem('sst_token', j.token);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem('sst_name', j.name);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem('sst_email', j.email);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showDashboard();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (err) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.error(err);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showMessage('Network error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Logout</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>$('btnLogout').addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.removeItem('sst_token');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.removeItem('sst_name');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.removeItem('sst_email');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>$('dashboard').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>$('loginCard').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function showDashboard() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const token = localStorage.getItem('sst_token');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const name = localStorage.getItem('sst_name');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const email = localStorage.getItem('sst_email');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!token) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>$('dashboard').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>$('loginCard').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>$('userName').textContent = name || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>$('userEmail').textContent = email || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>$('loginCard').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>$('dashboard').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Fetch user data</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const res = await fetch(WEB_APP_URL + '?path=getUserData', {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>headers: { 'Authorization': 'Bearer ' + token }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const j = await res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!j.success) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showMessage(j.error || 'Failed to load data');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const container = $('userData');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>container.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (j.data &amp;&amp; j.data.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>j.data.forEach(d =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const div = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>div.style.borderTop = '1px solid #eee';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>div.style.paddingTop = '0.6rem';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>div.innerHTML = `&lt;strong&gt;Student ID:&lt;/strong&gt; ${d.student_id || '-'}&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                             </span>&lt;strong&gt;Program:&lt;/strong&gt; ${d.program || '-'}&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                             </span>&lt;strong&gt;Year:&lt;/strong&gt; ${d.year || '-'}&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                             </span>&lt;strong&gt;Notes:&lt;/strong&gt; ${d.notes || '-'}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>container.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>container.textContent = 'No data found for your account.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (err) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.error(err);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showMessage('Network error while fetching data');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Auto show dashboard if token present</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (localStorage.getItem('sst_token')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showDashboard();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
